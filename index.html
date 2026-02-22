@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dino RAWR Amor</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#a9bd97;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+}
+
+
+.rawr{
+    position:absolute;
+    top:120px;
+    font-size:28px;
+    font-weight:bold;
+}
+
+
+.dino{
+    position:relative;
+    width:220px;
+    height:280px;
+    transition:0.3s;
+}
+
+.cabeza{
+    width:170px;
+    height:150px;
+    background:#f6a6b8;
+    border-radius:80px;
+    position:absolute;
+    top:0;
+    left:25px;
+    border:3px solid black;
+}
+
+
+.cara{
+    width:120px;
+    height:110px;
+    background:white;
+    border-radius:60px;
+    position:absolute;
+    top:30px;
+    left:25px;
+    border:3px solid black;
+}
+
+
+.ojo{
+    width:12px;
+    height:18px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:65px;
+}
+
+.ojo.izq{ left:65px; }
+.ojo.der{ right:65px; }
+
+
+.nariz{
+    width:16px;
+    height:10px;
+    background:black;
+    border-radius:50%;
+    position:absolute;
+    top:85px;
+    left:100px;
+}
+
+
+.boca{
+    width:40px;
+    height:20px;
+    border-bottom:3px solid black;
+    border-radius:0 0 40px 40px;
+    position:absolute;
+    top:100px;
+    left:80px;
+}
+
+.pico{
+    width:0;
+    height:0;
+    border-left:15px solid transparent;
+    border-right:15px solid transparent;
+    border-bottom:30px solid #f6a6b8;
+    position:absolute;
+    top:-20px;
+    border-bottom:30px solid #f6a6b8;
+}
+
+.p1{ left:40px; }
+.p2{ left:75px; }
+.p3{ left:110px; }
+
+
+.cuerpo{
+    width:180px;
+    height:150px;
+    background:#f6a6b8;
+    border-radius:90px;
+    position:absolute;
+    bottom:0;
+    left:20px;
+    border:3px solid black;
+}
+
+
+.barriga{
+    width:100px;
+    height:100px;
+    background:#ffe4ea;
+    border-radius:50%;
+    position:absolute;
+    bottom:20px;
+    left:60px;
+    border:2px solid black;
+}
+
+
+.brazo{
+    width:40px;
+    height:60px;
+    background:#f6a6b8;
+    border-radius:30px;
+    position:absolute;
+    top:170px;
+    border:3px solid black;
+}
+
+.brazo.izq{ left:0; transform:rotate(15deg); }
+.brazo.der{ right:0; transform:rotate(-15deg); }
+
+
+.pie{
+    width:50px;
+    height:40px;
+    background:#f6a6b8;
+    border-radius:20px;
+    position:absolute;
+    bottom:-20px;
+    border:3px solid black;
+}
+
+.pie.izq{ left:45px; }
+.pie.der{ right:45px; }
+
+
+.boton{
+    margin-top:40px;
+    padding:15px 40px;
+    background:white;
+    border-radius:20px;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.boton:hover{
+    transform:scale(1.1);
+    background:#ffe6f0;
+}
+
+
+@keyframes saltar{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-25px); }
+    100%{ transform:translateY(0); }
+}
+
+.animar{
+    animation:saltar 0.6s ease;
+}
+
+
+.corazon{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:20px;
+    animation:flotar 2s linear forwards;
+}
+
+@keyframes flotar{
+    0%{ opacity:1; transform:translateY(0); }
+    100%{ opacity:0; transform:translateY(-150px); }
+}
+
+
+.mensaje{
+    position:absolute;
+    bottom:80px;
+    background:white;
+    padding:10px 20px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    font-weight:bold;
+    display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="rawr">RAWR.</div>
+
+<div class="dino" id="dino">
+
+    <div class="cabeza">
+        <div class="pico p1"></div>
+        <div class="pico p2"></div>
+        <div class="pico p3"></div>
+        <div class="cara"></div>
+    </div>
+
+    <div class="ojo izq"></div>
+    <div class="ojo der"></div>
+    <div class="nariz"></div>
+    <div class="boca"></div>
+
+    <div class="cuerpo"></div>
+    <div class="barriga"></div>
+
+    <div class="brazo izq"></div>
+    <div class="brazo der"></div>
+
+    <div class="pie izq"></div>
+    <div class="pie der"></div>
+
+</div>
+
+<div class="boton" onclick="amor()">
+    💌 Presióname 💖
+</div>
+
+<div class="mensaje" id="mensaje">
+    te amo mucho mi Taty hermosa💖
+</div>
+
+<script>
+
+function amor(){
+    let dino = document.getElementById("dino");
+    let mensaje = document.getElementById("mensaje");
+
+    dino.classList.add("animar");
+    setTimeout(()=>{ dino.classList.remove("animar"); },600);
+
+    mensaje.style.display="block";
+    setTimeout(()=>{ mensaje.style.display="none"; },2000);
+
+    for(let i=0;i<6;i++){
+        let corazon = document.createElement("div");
+        corazon.className="corazon";
+        corazon.innerHTML="I love you💖";
+        corazon.style.left=Math.random()*window.innerWidth+"px";
+        corazon.style.top="60%";
+        document.body.appendChild(corazon);
+
+        setTimeout(()=>{ corazon.remove(); },2000);
+    }
+}
+
+</script>
+
+</body>
+</html>
